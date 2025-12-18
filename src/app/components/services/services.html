@@ -1,0 +1,35 @@
+<section class="py-5 fade-in" style="background-image: url('assets/images/corporateEvent.JPG'); background-size: cover; background-position: center;">
+  <div class="container">
+    <!-- Page Title -->
+    <h2 class="display-4 fw-bold text-center gradient-text mb-5">
+      Our Services
+    </h2>
+
+    <!-- Services Grid -->
+    <div class="row g-4 mb-5">
+      <div class="col-sm-6 col-lg-3" *ngFor="let service of services">
+        <div class="card card-hover service-card bg-white shadow-lg border-0">
+          <!-- Service Image -->
+          <img [src]="service.imageUrl" alt="{{ service.title }}" class="card-img-top rounded-top" style="height: 200px; object-fit: cover;">
+          
+          <div class="card-body">
+            <div class="service-icon mb-3 text-center">
+              <i class="bi {{ service.icon }} fs-2 text-primary"></i>
+            </div>
+            <h5 class="card-title fw-bold mb-3 text-center">{{ service.title }}</h5>
+            <p class="card-text text-muted text-center">{{ service.desc }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="text-center p-5 rounded-4 text-white" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);">
+      <h3 class="display-6 fw-bold mb-3">Ready to Book Your Session?</h3>
+      <p class="lead mb-4">Contact us today for competitive pricing and availability</p>
+      <button (click)="openWhatsApp()" class="btn btn-light btn-lg">
+        Get a Quote
+      </button>
+    </div>
+  </div>
+</section>

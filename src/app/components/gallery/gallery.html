@@ -1,0 +1,82 @@
+<section class="py-5 fade-in" >
+  <div class="container">
+    <!-- Page Title -->
+    <h2 class="display-4 fw-bold text-center gradient-text mb-5">
+      Our Portfolio
+    </h2>
+
+    <!-- Photo Gallery Grid -->
+    <div class="row g-4 mb-5">
+      <div class="col-6 col-md-4 col-lg-3" *ngFor="let photo of galleryPhotos">
+        <div class="gallery-item" 
+             (click)="openImage(photo)" 
+             [style.background-image]="'url(' + photo.imageUrl + ')'"
+             [style.background-color]="photo.color">
+          <!-- This div maintains aspect ratio and is now transparent -->
+          <div style="aspect-ratio: 1; width: 100%; position: relative;">
+            
+            <!-- Overlay -->
+            <div class="gallery-overlay">
+              <i class="bi bi-camera gallery-icon"></i>
+            </div>
+            
+            <!-- Info -->
+            <div class="gallery-info text-white">
+              <h6 class="fw-bold mb-1">{{ photo.title }}</h6>
+              <small class="text-uppercase">{{ photo.category }}</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video Section -->
+<!-- Video Section -->
+<div class="mt-5">
+  <h3 class="display-6 fw-bold text-center mb-4">Behind The Scenes</h3>
+  <div class="row g-4">
+    <div class="col-md-6" *ngFor="let video of videos">
+      <a [href]="video.instagramUrl" target="_blank" class="text-decoration-none">
+        <div class="video-box" 
+             [style.background-image]="video.thumbnail ? 'url(' + video.thumbnail + ')' : 'none'"
+             style="background-size: cover; background-position: center;">
+          <div class="video-overlay">
+            <i class="bi bi-instagram" style="font-size: 3rem; color: white; margin-bottom: 0.5rem;"></i>
+            <i class="bi bi-play-circle play-icon"></i>
+          </div>
+          <div class="video-info">
+            <h5 class="text-white fw-bold">{{ video.title }}</h5>
+            <small class="text-white-50">Watch on Instagram</small>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+
+<!-- Image Modal -->
+<div *ngIf="selectedImage" class="modal d-block" tabindex="-1" (click)="closeImage()">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-body p-0 position-relative">
+        <button type="button" class="btn-close position-absolute top-0 end-0 m-3 bg-light" 
+                (click)="closeImage(); $event.stopPropagation()" style="z-index: 10;"></button>
+
+        <!-- Image Display -->
+        <img [src]="selectedImage.imageUrl" 
+             [alt]="selectedImage.title" 
+             class="img-fluid w-100" 
+             style="display: block;">
+        
+        <div class="text-center text-white p-4" style="background: rgba(0,0,0,0.8);">
+          <h4 class="mb-2">{{ selectedImage.title }}</h4>
+          <p class="text-uppercase mb-0">{{ selectedImage.category }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="selectedImage" class="modal-backdrop show"></div>

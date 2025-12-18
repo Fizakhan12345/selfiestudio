@@ -1,0 +1,26 @@
+.text-pink {
+  color: #ec4899;
+}
+/* Gradient text for navbar title */
+.gradient-text {
+  background: linear-gradient(45deg, #ff6b9d, #8b5cf6);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Styling active links */
+.navbar-nav .nav-link.active {
+  color: #ec4899;  /* Pink color for active link */
+  font-weight: bold;
+}
+
+/* Hover effect for navbar links */
+.navbar-nav .nav-link:hover {
+  color: #8b5cf6; /* Purple color on hover */
+  text-decoration: underline;
+}
+
+/* Navbar styling */
+.navbar {
+  padding: 1rem 2rem;
+}

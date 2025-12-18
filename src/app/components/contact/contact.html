@@ -1,0 +1,75 @@
+<section class="py-5 fade-in"style="background-image: url('assets/images/haldi2.0.JPG'); background-size: cover; background-position: center;">
+  <div class="container">
+    <!-- Page Title -->
+    <h2 class="display-4 fw-bold text-center gradient-text mb-5">
+      Get In Touch
+    </h2>
+
+    <div class="row g-4">
+      <!-- Contact Information -->
+      <div class="col-lg-6">
+        <div class="contact-box bg-white mb-4">
+          <h3 class="h4 fw-bold mb-4">Contact Information</h3>
+          
+          <!-- WhatsApp Button -->
+          <button (click)="openWhatsApp()" class="btn btn-success w-100 mb-3 py-3">
+            <i class="bi bi-whatsapp me-2 fs-5"></i>
+            WhatsApp Inquiry
+          </button>
+
+          <!-- Location Button -->
+          <button class="btn btn-primary w-100 mb-4 py-3">
+           Owner Sarvar Khan
+          </button>
+
+          <!-- Contact Details -->
+          <div class="d-flex align-items-center mb-3">
+            <i class="bi bi-envelope text-pink fs-4 me-3" style="color: #ec4899;"></i>
+            <span>sarvarkhan1991@gmail.com</span>
+          </div>
+          <div class="d-flex align-items-center mb-3">
+            <i class="bi bi-telephone text-pink fs-4 me-3" style="color: #ec4899;"></i>
+            <span>+91 9691819389</span>
+          </div>
+          <div class="d-flex align-items-center">
+            <i class="bi bi-geo-alt text-pink fs-4 me-3" style="color: #ec4899;"></i>
+            <span>{{ studioLocation.address }}</span>
+          </div>
+        </div>
+
+        <!-- Social Links -->
+        <div class="contact-box bg-white">
+          <h5 class="fw-bold mb-3">Follow Us</h5>
+          <div class="d-flex gap-3">
+            <button class="btn rounded-circle p-3" style="background: linear-gradient(135deg, #8b5cf6, #ec4899);">
+           <a href="https://www.instagram.com/selfie_studio_33" target="_blank" class="btn rounded-circle p-3" style="background: linear-gradient(135deg, #8b5cf6, #ec4899);">
+  <i class="bi bi-instagram text-white fs-4"></i>
+</a>
+            </button>
+            <!-- <button class="btn btn-primary rounded-circle p-3">
+<a href="https://www.facebook.com/yourpage" target="_blank" class="btn btn-primary rounded-circle p-3">
+  <i class="bi bi-facebook text-white fs-4"></i>
+</a>
+            </button> -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Map Section -->
+      <div class="col-lg-6">
+        <div class="contact-box bg-white">
+          <div class="map-box">
+            <div>
+              <i class="bi bi-geo-alt-fill display-1 mb-4" style="color: #ec4899;"></i>
+              <h5 class="fw-bold mb-2">Selfie Studio Location</h5>
+              <p class="text-muted mb-3">{{ studioLocation.address }}</p>
+              <!-- <button (click)="openLocation()" class="btn btn-gradient">
+                Open in Maps
+              </button> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

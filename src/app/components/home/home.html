@@ -1,0 +1,106 @@
+<!-- Hero Section with Background -->
+<section class="hero-section position-relative overflow-hidden">
+  <!-- Background Image Overlay -->
+  <div class="hero-bg" 
+       style="background-image: url('assets/images/decorative-image9.JPG'); 
+              background-size: cover; 
+              background-position: center;
+              background-attachment: fixed;
+              position: absolute;
+              top: 0;
+              left: 0;
+              right: 0;
+              bottom: 0;
+              z-index: 1;">
+  </div>
+  
+  <!-- Dark Overlay -->
+  <div class="hero-overlay"></div>
+  
+  <!-- Content -->
+  <div class="container position-relative" style="z-index: 3;">
+    <div class="row min-vh-100 align-items-center">
+      <div class="col-lg-8 mx-auto text-center py-5">
+        <h1 class="display-1 fw-bold text-white mb-4 hero-title">
+          Capture Your Perfect Moment
+        </h1>
+        <p class="lead text-white mb-5 hero-subtitle" style="font-size: 1.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+          Professional photography studio specializing in portraits, weddings, and events.<br>
+          Creating memories that last forever.
+        </p>
+        
+        <!-- CTA Buttons -->
+        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center mb-5">
+          <button (click)="navigateToGallery()" class="btn btn-light btn-lg px-5 py-3 shadow-lg">
+            <i class="bi bi-images me-2"></i>
+            View Gallery
+          </button>
+          <button (click)="openWhatsApp()" class="btn btn-success btn-lg px-5 py-3 shadow-lg">
+            <i class="bi bi-whatsapp me-2"></i>
+            Book Now
+          </button>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator mt-5">
+          <i class="bi bi-chevron-down text-white"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Work Section -->
+<section class="py-5 bg-light">
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <h2 class="display-4 fw-bold gradient-text mb-3">Our Recent Work</h2>
+      <p class="lead text-muted">Moments we've captured with love</p>
+    </div>
+
+    <!-- Masonry Grid -->
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-6" *ngFor="let box of decorativeBoxes; let i = index">
+        <div class="featured-card" (click)="navigateToGallery()">
+          <div class="featured-image-wrapper">
+            <img [src]="'assets/images/img' + (i + 1) + '.JPG'" 
+                 [alt]="'Featured Work ' + (i + 1)" 
+                 class="img-fluid w-100">
+            <div class="featured-overlay">
+              <i class="bi bi-eye text-white" style="font-size: 2rem;"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Overview -->
+<section class="py-5 bg-dark text-white">
+  <div class="container py-5">
+    <div class="row g-4">
+      <div class="col-md-4 text-center">
+        <div class="service-icon mb-3">
+          <i class="bi bi-camera text-white" style="font-size: 3rem;"></i>
+        </div>
+        <h3 class="h4 mb-3">Wedding Photography</h3>
+        <p class="text-white-50">Capturing your special day with artistic excellence</p>
+      </div>
+      <div class="col-md-4 text-center">
+        <div class="service-icon mb-3">
+          <i class="bi bi-person-circle text-white" style="font-size: 3rem;"></i>
+        </div>
+        <h3 class="h4 mb-3">Portrait Sessions</h3>
+        <p class="text-white-50">Professional portraits that showcase your personality</p>
+      </div>
+      <div class="col-md-4 text-center">
+        <div class="service-icon mb-3">
+          <i class="bi bi-calendar-event text-white" style="font-size: 3rem;"></i>
+        </div>
+        <h3 class="h4 mb-3">Event Coverage</h3>
+        <p class="text-white-50">Complete documentation of your important events</p>
+      </div>
+    </div>
+  </div>
+</section>
